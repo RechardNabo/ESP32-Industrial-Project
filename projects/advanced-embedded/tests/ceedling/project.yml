@@ -1,0 +1,16 @@
+:project:
+  :build_root: build
+  :test_file_prefix: test_
+  :use_exceptions: FALSE
+
+:paths:
+  :test:
+    - test
+  :source:
+    - ../../src
+  :include:
+    - ../../src
+
+:defines:
+  :test:
+    - UNIT_TEST

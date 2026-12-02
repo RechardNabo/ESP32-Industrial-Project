@@ -1,0 +1,4 @@
+gcc/build/
+ceedling/build/
+python/__pycache__/
+python/.pytest_cache/
