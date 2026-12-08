@@ -1,9 +1,17 @@
 # target.mk — shared ESP32 (ESP32-D0WD) target build for every module project.
 # Produces build-target/$(PROJECT)-app.bin — flash at 0x10000 with esptool,
 # alongside the shared bootloader (0x1000) and partition table (0x8000).
+ifeq ($(OS),Windows_NT)
 TCROOT  := C:/Users/rnabo/AppData/Local/Arduino15/packages/esp32/tools/esp-x32/2601/bin
 CC      := "$(TCROOT)/xtensa-esp32-elf-gcc.exe"
 ESPTOOL := C:/Users/rnabo/AppData/Local/Arduino15/packages/esp32/tools/esptool_py/5.3.1/esptool.exe
+else
+# Linux toolchain host (e.g. Raspberry Pi): xtensa-esp-elf extracted under
+# ~/toolchains, esptool installed via pip and on PATH.
+TCROOT  := $(HOME)/toolchains/xtensa-esp-elf/bin
+CC      := "$(TCROOT)/xtensa-esp32-elf-gcc"
+ESPTOOL := esptool
+endif
 
 # DEPTH — relative path from the project dir back up to projects/
 DEPTH   ?= ../
