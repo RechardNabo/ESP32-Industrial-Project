@@ -1,0 +1,4 @@
+ceedling/build/
+bin/
+*.o
+*.exe

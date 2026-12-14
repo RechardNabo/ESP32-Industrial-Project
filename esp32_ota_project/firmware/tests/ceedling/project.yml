@@ -1,0 +1,44 @@
+:project:
+  :build_root: build
+  :test_file_prefix: test_
+  :use_exceptions: FALSE
+
+:paths:
+  :test:
+    - test
+  :source:
+    - ../../esp32_ota_server/src/domain
+  :include:
+    - ../../esp32_ota_server
+    - ../../esp32_ota_server/src/domain
+    - ../host_compat
+  :support:
+    - ../host_compat
+
+:defines:
+  :test:
+    - UNIT_TEST
+    - OTA_DISABLE_LOGS
+
+# C++ support: production domain logic is .cpp, compiled with g++
+:extension:
+  :source: .cpp
+
+:tools:
+  :test_compiler:
+    :executable: g++
+  :test_linker:
+    :executable: g++
+
+:flags:
+  :test:
+    :compile:
+      :*:
+        - -std=c++14
+        - -Wall
+        - -Wextra
+    :link:
+      :*:
+        - -static
+        - -static-libgcc
+        - -static-libstdc++
